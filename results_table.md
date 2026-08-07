@@ -17,7 +17,7 @@
 | Map JSON **Python** NO-GIL | 338.367087/s | 0.00% |
 | Map JSON **NodeJs** | 2544.534597/s | 0.00% |
 | Natural Sort JSON **C#** | 32856.841188/s | 0.00% |
-| Natural Sort JSON **Rust** | 4830.944085/s | 0.00% |
+| Natural Sort JSON **Rust** | 20256.229298/s | 0.00% |
 | Natural Sort JSON **Go** | 13583.344982/s | 0.00% |
 | Natural Sort JSON **Python** | 718.942625/s | 0.00% |
 | Natural Sort JSON **Python** JIT Pypy | 3163.096725/s | 0.00% |
