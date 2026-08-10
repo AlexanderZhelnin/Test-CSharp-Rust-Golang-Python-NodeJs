@@ -1,7 +1,9 @@
 import subprocess
 import re
 import csv
-from datetime import datetime
+from pathlib import Path
+from time import sleep
+import requests
 
 
 def parse_k6_output(output: str) -> dict[str, str]:
@@ -104,6 +106,7 @@ def extract_test_name(filename: str) -> str:
         'test_naturalsort_python_pypy': 'Natural Sort JSON **Python** JIT Pypy',
         'test_naturalsort_python_no-gil': 'Natural Sort JSON **Python** NO-GIL',
         'test_naturalsort_node': 'Natural Sort JSON **NodeJs**',
+        'test_naturalsort_java': 'Natural Sort JSON **Java**',
         'test_stress_map_sharp': 'Stress Map JSON **C#**',
         'test_stress_map_rust': 'Stress Map JSON **Rust**',
         'test_stress_map_go': 'Stress Map JSON **Go**',
@@ -127,6 +130,21 @@ def run_test(filename: str) -> dict[str, str]:
     """
     print(f"Запуск теста: {filename}")
 
+    test_url = ""
+    for line in Path(filename).read_text().splitlines():
+        match = re.search(
+            r"http\.get\('(?P<url>.*)'\);", line)
+        if match:
+            test_url = match.group(1)
+            break
+
+    print("Первый запуск для оптимизации")
+    requests.get(test_url)
+
+    print("Ждём 5 секунд")
+    sleep(5)
+
+    print("Тест")
     try:
         # Запускаем k6 run с файлом
         result = subprocess.run(
@@ -243,35 +261,39 @@ def main() -> None:
     results: list[dict[str, str]] = []
 
     # Запускаем каждый тест последовательно
-    run_file("1test_map_sharp.js", results)
-    run_file("2test_map_rust.js", results)
-    run_file("3test_map_go.js", results)
-    run_file("4test_map_python.js", results)
-    run_file("4test_map_python_pypy.js", results)
-    run_file("4test_map_python_no-gil.js", results)
-    run_file("5test_map_node.js", results)
+    # run_file("test_map_sharp.js", results)
+    # run_file("test_map_rust.js", results)
+    # run_file("test_map_go.js", results)
+    # run_file("test_map_python.js", results)
+    # run_file("test_map_python_pypy.js", results)
+    # run_file("test_map_python_no-gil.js", results)
+    # run_file("test_map_node.js", results)
+    # run_file("test_map_java.js", results)
 
-    run_file("6test_map_json_sharp.js", results)
-    run_file("7test_map_json_rust.js", results)
-    run_file("8test_map_json_go.js", results)
-    run_file("9test_map_json_python.js", results)
-    run_file("9test_map_json_python_pypy.js", results)
-    run_file("9test_map_json_python_no-gil.js", results)
-    run_file("10test_map_json_node.js", results)
+    # run_file("test_map_with_json_sharp.js", results)
+    # run_file("test_map_with_json_rust.js", results)
+    # run_file("test_map_with_json_go.js", results)
+    # run_file("test_map_with_json_python.js", results)
+    # run_file("test_map_with_json_python_pypy.js", results)
+    # run_file("test_map_with_json_python_no-gil.js", results)
+    # run_file("test_map_with_json_node.js", results)
+    # run_file("test_map_with_json_java.js", results)
 
-    run_file("11test_naturalsort_sharp.js", results)
-    run_file("12test_naturalsort_rust.js", results)
-    run_file("13test_naturalsort_go.js", results)
-    run_file("14test_naturalsort_python.js", results)
-    run_file("14test_naturalsort_python_pypy.js", results)
-    run_file("14test_naturalsort_python_no-gil.js", results)
-    run_file("15test_naturalsort_node.js", results)
+    # run_file("test_naturalsort_sharp.js", results)
+    # run_file("test_naturalsort_rust.js", results)
+    # run_file("test_naturalsort_go.js", results)
+    # run_file("test_naturalsort_python.js", results)
+    # run_file("test_naturalsort_python_pypy.js", results)
+    # run_file("test_naturalsort_python_no-gil.js", results)
+    # run_file("test_naturalsort_node.js", results)
+    # run_file("test_naturalsort_java.js", results)
 
-    run_file("16test_stress_map_sharp.js", results)
-    run_file("17test_stress_map_rust.js", results)
-    run_file("18test_stress_map_go.js", results)
-    run_file("19test_stress_map_python.js", results)
-    run_file("20test_stress_map_node.js", results)
+    # run_file("test_stress_map_sharp.js", results)
+    # run_file("test_stress_map_rust.js", results)
+    # run_file("test_stress_map_go.js", results)
+    # run_file("test_stress_map_python.js", results)
+    # run_file("test_stress_map_node.js", results)
+    # run_file("test_stress_map_java.js", results)
 
     # Генерируем выходные файлы
     print("\n" + "=" * 60)
