@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Perfscale/perfscale/main/schema/config.schema.json
+#
+# Shared load shape for map, map-json and naturalsort — every leaf config in
+# those three directories imports this and overrides only `variables.url`.
+# stress-map/_base.config.yaml imports this too and overrides vus/duration
+# for its ramp emulation.
+vus: 100
+duration: 20s
