@@ -262,7 +262,7 @@ def main() -> None:
 
     # Запускаем каждый тест последовательно
     # run_file("test_map_sharp.js", results)
-    # run_file("test_map_rust.js", results)
+    run_file("test_map_rust.js", results)
     # run_file("test_map_go.js", results)
     # run_file("test_map_python.js", results)
     # run_file("test_map_python_pypy.js", results)
@@ -271,7 +271,7 @@ def main() -> None:
     # run_file("test_map_java.js", results)
 
     # run_file("test_map_with_json_sharp.js", results)
-    # run_file("test_map_with_json_rust.js", results)
+    run_file("test_map_with_json_rust.js", results)
     # run_file("test_map_with_json_go.js", results)
     # run_file("test_map_with_json_python.js", results)
     # run_file("test_map_with_json_python_pypy.js", results)
@@ -280,7 +280,7 @@ def main() -> None:
     # run_file("test_map_with_json_java.js", results)
 
     # run_file("test_naturalsort_sharp.js", results)
-    # run_file("test_naturalsort_rust.js", results)
+    run_file("test_naturalsort_rust.js", results)
     # run_file("test_naturalsort_go.js", results)
     # run_file("test_naturalsort_python.js", results)
     # run_file("test_naturalsort_python_pypy.js", results)
@@ -289,7 +289,7 @@ def main() -> None:
     # run_file("test_naturalsort_java.js", results)
 
     # run_file("test_stress_map_sharp.js", results)
-    # run_file("test_stress_map_rust.js", results)
+    run_file("test_stress_map_rust.js", results)
     # run_file("test_stress_map_go.js", results)
     # run_file("test_stress_map_python.js", results)
     # run_file("test_stress_map_node.js", results)
