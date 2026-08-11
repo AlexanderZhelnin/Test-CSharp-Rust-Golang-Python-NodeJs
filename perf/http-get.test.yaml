@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Perfscale/perfscale/main/schema/test.schema.json
+#
+# Shared by every load test in perf/config/** — the map, map-json and
+# naturalsort endpoints are all a single GET, so one test definition covers
+# them all; each config.yaml only supplies its own `url` variable.
+#
+# Run with: perfscale run -f perf/http-get.test.yaml -c perf/config/<test>/<lang>.config.yaml
+steps:
+  - name: request
+    use: std/http@v1
+    with:
+      method: GET
+      url: "${{ vars.url }}"
+    check:
+      status: 200

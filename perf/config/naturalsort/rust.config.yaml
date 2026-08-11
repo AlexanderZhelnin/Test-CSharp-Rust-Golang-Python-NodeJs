@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Perfscale/perfscale/main/schema/config.schema.json
+vus: 100
+duration: 20s
+variables:
+  url: "http://localhost:3003/naturalsort"

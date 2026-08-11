@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Perfscale/perfscale/main/schema/config.schema.json
+#
+# First stage of the old k6 `stages` ramp (1000 -> 10900 VUs, +100 every
+# 5s). perfscale's native config only supports a flat vus/duration pair
+# (no ramping), so run_tests.py regenerates vus/duration from this file's
+# url on every stage and drives the ramp with repeated `perfscale run`
+# invocations -- see run_stress_test() in run_tests.py.
+vus: 1000
+duration: 5s
+variables:
+  url: "http://localhost:3003/map?x=0&y=0"
