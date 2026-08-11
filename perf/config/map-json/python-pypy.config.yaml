@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Perfscale/perfscale/main/schema/config.schema.json
+import: ../_base.config.yaml
+variables:
+  url: "http://localhost:3006/mapJSON?x=0&y=0"
