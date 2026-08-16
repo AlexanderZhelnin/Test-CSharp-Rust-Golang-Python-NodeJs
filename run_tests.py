@@ -84,6 +84,7 @@ def extract_test_name(filename: str) -> str:
     # Заменяем номер на понятное описание
     test_descriptions = {
         'test_map_sharp': 'Map **C#**',
+        'test_map_sharp_blazing': 'Map **C# Blazing**',
         'test_map_rust': 'Map **Rust**',
         'test_map_go': 'Map **Go**',
         'test_map_python': 'Map **Python**',
@@ -92,6 +93,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_node': 'Map **NodeJs**',
         'test_map_java': 'Map **Java**',
         'test_map_with_json_sharp': 'Map JSON **C#**',
+        'test_map_with_json_sharp_blazing': 'Map JSON **C# Blazing**',
         'test_map_with_json_rust': 'Map JSON **Rust**',
         'test_map_with_json_go': 'Map JSON **Go**',
         'test_map_with_json_python': 'Map JSON **Python**',
@@ -100,8 +102,9 @@ def extract_test_name(filename: str) -> str:
         'test_map_with_json_node': 'Map JSON **NodeJs**',
         'test_map_with_json_java': 'Map JSON **Java**',
         'test_naturalsort_sharp': 'Natural Sort JSON **C#**',
+        'test_naturalsort_sharp_blazing': 'Natural Sort JSON **C#**',
         'test_naturalsort_rust': 'Natural Sort JSON **Rust**',
-        'test_naturalsort_go': 'Natural Sort JSON **Go**',
+        'test_naturalsort_go': 'Natural Sort JSON **Go Blazing**',
         'test_naturalsort_python': 'Natural Sort JSON **Python**',
         'test_naturalsort_python_pypy': 'Natural Sort JSON **Python** JIT Pypy',
         'test_naturalsort_python_no-gil': 'Natural Sort JSON **Python** NO-GIL',
@@ -261,39 +264,42 @@ def main() -> None:
     results: list[dict[str, str]] = []
 
     # Запускаем каждый тест последовательно
-    # run_file("test_map_sharp.js", results)
+    run_file("test_map_sharp.js", results)
+    run_file("test_map_sharp_blazing.js", results)
     run_file("test_map_rust.js", results)
-    # run_file("test_map_go.js", results)
-    # run_file("test_map_python.js", results)
-    # run_file("test_map_python_pypy.js", results)
-    # run_file("test_map_python_no-gil.js", results)
-    # run_file("test_map_node.js", results)
-    # run_file("test_map_java.js", results)
+    run_file("test_map_go.js", results)
+    run_file("test_map_python.js", results)
+    run_file("test_map_python_pypy.js", results)
+    run_file("test_map_python_no-gil.js", results)
+    run_file("test_map_node.js", results)
+    run_file("test_map_java.js", results)
 
-    # run_file("test_map_with_json_sharp.js", results)
+    run_file("test_map_with_json_sharp.js", results)
+    run_file("test_map_with_json_sharp_blazing.js", results)
     run_file("test_map_with_json_rust.js", results)
-    # run_file("test_map_with_json_go.js", results)
-    # run_file("test_map_with_json_python.js", results)
-    # run_file("test_map_with_json_python_pypy.js", results)
-    # run_file("test_map_with_json_python_no-gil.js", results)
-    # run_file("test_map_with_json_node.js", results)
-    # run_file("test_map_with_json_java.js", results)
+    run_file("test_map_with_json_go.js", results)
+    run_file("test_map_with_json_python.js", results)
+    run_file("test_map_with_json_python_pypy.js", results)
+    run_file("test_map_with_json_python_no-gil.js", results)
+    run_file("test_map_with_json_node.js", results)
+    run_file("test_map_with_json_java.js", results)
 
-    # run_file("test_naturalsort_sharp.js", results)
+    run_file("test_naturalsort_sharp.js", results)
+    run_file("test_naturalsort_sharp_blazing.js", results)
     run_file("test_naturalsort_rust.js", results)
-    # run_file("test_naturalsort_go.js", results)
-    # run_file("test_naturalsort_python.js", results)
-    # run_file("test_naturalsort_python_pypy.js", results)
-    # run_file("test_naturalsort_python_no-gil.js", results)
-    # run_file("test_naturalsort_node.js", results)
-    # run_file("test_naturalsort_java.js", results)
+    run_file("test_naturalsort_go.js", results)
+    run_file("test_naturalsort_python.js", results)
+    run_file("test_naturalsort_python_pypy.js", results)
+    run_file("test_naturalsort_python_no-gil.js", results)
+    run_file("test_naturalsort_node.js", results)
+    run_file("test_naturalsort_java.js", results)
 
-    # run_file("test_stress_map_sharp.js", results)
+    run_file("test_stress_map_sharp.js", results)
     run_file("test_stress_map_rust.js", results)
-    # run_file("test_stress_map_go.js", results)
-    # run_file("test_stress_map_python.js", results)
-    # run_file("test_stress_map_node.js", results)
-    # run_file("test_stress_map_java.js", results)
+    run_file("test_stress_map_go.js", results)
+    run_file("test_stress_map_python.js", results)
+    run_file("test_stress_map_node.js", results)
+    run_file("test_stress_map_java.js", results)
 
     # Генерируем выходные файлы
     print("\n" + "=" * 60)
