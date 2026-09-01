@@ -10,5 +10,5 @@ export const options = {
 
 export default () =>
 {
-    http.get('http://localhost:4000/naturalsort');
+    http.get('http://127.0.0.1:4000/naturalsort');
 };

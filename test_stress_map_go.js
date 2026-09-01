@@ -112,5 +112,5 @@ export const options = {
 
 export default () =>
 {
-    http.get('http://localhost:4000/map?x=0&y=0');
+    http.get('http://127.0.0.1:4000/map?x=0&y=0');
 };

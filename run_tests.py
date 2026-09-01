@@ -4,6 +4,201 @@ import csv
 from pathlib import Path
 from time import sleep
 import requests
+import sys
+
+
+def add_num_ratio_column_to_markdown(filepath: str, base: str) -> None:
+    """
+    Добавляет колонку "Соотношение" и "№" в каждую таблицу markdown файла.
+
+    Args:
+        filepath: Путь к файлу markdown с таблицами
+
+    Returns:
+        None
+    """
+    try:
+        with open(filepath, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        lines = content.split('\n')
+        result_lines: list[str] = []
+        i = 0
+
+        while i < len(lines):
+            line = lines[i]
+
+            # Проверяем, является ли строка заголовком таблицы с нужными колонками
+            if '| Тест | Запросов/c | % Ошибки |' in line:
+                # Начало таблицы - находим все строки таблицы
+                table_lines: list[str] = []
+
+                table_lines.append(line)
+                table_lines.append(lines[i + 1])
+
+                i += 2  # Пропускаем строки заголовки таблицы
+
+                # Собираем все строки таблицы
+                while i < len(lines):
+                    current_line = lines[i]
+                    if current_line.strip().startswith('|') and '|' in current_line:
+                        table_lines.append(current_line)
+                        i += 1
+                    else:
+                        break
+
+                # Обрабатываем таблицу
+                processed_table = process_table(table_lines, base)
+                result_lines.extend(processed_table)
+            else:
+                result_lines.append(line)
+                i += 1
+
+        # Записываем результат обратно в файл
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(result_lines))
+
+    except Exception as e:
+        print(f"  Ошибка при выполнении обработки таблицы: {e}")
+
+
+def process_table(table_lines: list[str], base: str) -> list[str]:
+    """
+    Обрабатывает одну таблицу: удаляет колонку "Соотношение" если есть,
+    и добавляет новую с вычисленными значениями.
+
+    Args:
+        table_lines: Список строк таблицы
+
+    Returns:
+        Обработанный список строк таблицы
+    """
+    if len(table_lines) < 3:
+        return table_lines
+
+    # Проверяем наличие колонки "Соотношение" в заголовке
+    header_line = table_lines[0]
+
+    # Удаляем колонку "Соотношение" если она существует
+    if '| Соотношение |' in header_line:
+        ratio_index = -1
+        # Находим индекс колонки "Соотношение"
+        parts = header_line.split('|')
+        for idx, part in enumerate(parts):
+            if 'Соотношение' == part.strip():
+                ratio_index = idx
+                break
+
+        if ratio_index > 0:
+            # Удаляем колонку из всех строк таблицы
+            new_table_lines: list[str] = []
+            for line in table_lines:
+                parts = line.split('|')
+                if len(parts) > ratio_index:
+                    del parts[ratio_index]
+                    new_line = '|'.join(parts)
+                    new_table_lines.append(new_line)
+                else:
+                    new_table_lines.append(line)
+            table_lines = new_table_lines
+
+    # Удаляем колонку "№" если она существует
+        if '| № |' in header_line:
+            num_index = -1
+            # Находим индекс колонки "Соотношение"
+            parts = header_line.split('|')
+            for idx, part in enumerate(parts):
+                if '№' == part.strip():
+                    num_index = idx
+                    break
+
+            if num_index > 0:
+                # Удаляем колонку из всех строк таблицы
+                new_table_lines: list[str] = []
+                for line in table_lines:
+                    parts = line.split('|')
+                    if len(parts) > num_index:
+                        del parts[num_index]
+                        new_line = '|'.join(parts)
+                        new_table_lines.append(new_line)
+                    else:
+                        new_table_lines.append(line)
+                table_lines = new_table_lines
+
+    if len(table_lines) < 3:
+        return table_lines
+
+    result: list[str] = []
+
+    # Добавляем новую колонку "№"..."Соотношение"
+    result.append(f"| № {table_lines[0]} Соотношение |")
+    result.append(f"| -------- {table_lines[1]} -------- |")
+
+    http_reqs_index = -1
+    data_failed_index = -1
+
+    parts_header = table_lines[0].split('|')
+    # Находим индекс колонки "Запросов/c"
+    if '| Запросов/c |' in table_lines[0]:
+        for idx, part in enumerate(parts_header):
+            if 'Запросов/c' in part.strip():
+                http_reqs_index = idx
+                break
+
+    # Находим индекс колонки "% Ошибки"
+    if '| % Ошибки |' in table_lines[0]:
+        parts = header_line.split('|')
+        for idx, part in enumerate(parts_header):
+            if '% Ошибки' in part.strip():
+                data_failed_index = idx
+                break
+
+    if http_reqs_index == -1 or data_failed_index == -1:
+        return table_lines
+
+    base_index = [i for i, x in enumerate(table_lines[2:]) if base in x]
+    if len(base_index) == 0:
+        return result
+
+    http_reqs_base = float(table_lines[2:][base_index[0]].split('|')[http_reqs_index].strip()[:-2])
+
+    lines = table_lines[2:]
+    # lines.sort(key=lambda: line: 1, reverse=True)
+
+    lines.sort(key=lambda line: row_sort_argument(line, http_reqs_index, data_failed_index), reverse=True)
+
+    for index, line in enumerate(lines):
+        parts = line.split('|')
+        http_reqs_str = parts[http_reqs_index].strip()
+
+        if http_reqs_str == "" or http_reqs_str.isspace():
+            result.append(f"| {index} {line}")
+            continue
+
+        if parts[data_failed_index].strip() != "0.00%":
+            result.append(f"| {index} {line}")
+            continue
+
+        http_reqs = float(http_reqs_str[:-2])
+        parts.insert(1, f" {index + 1} ")
+        parts.insert(len(parts) - 1, f" {str(round(http_reqs / http_reqs_base, 4))} ")
+
+        result.append('|'.join(parts))
+
+    return result
+
+
+def row_sort_argument(line: str, http_reqs_index: int, data_failed_index: int) -> float:
+    parts = line.split('|')
+    http_reqs_str = parts[http_reqs_index].strip()
+
+    if http_reqs_str == "" or http_reqs_str.isspace():
+        return -1
+
+    if parts[data_failed_index].strip() != "0.00%":
+        return -1
+
+    return float(http_reqs_str[:-2])
 
 
 def parse_k6_output(output: str) -> dict[str, str]:
@@ -87,6 +282,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_sharp_blazing': 'Map **C# Blazing**',
         'test_map_rust': 'Map **Rust**',
         'test_map_go': 'Map **Go**',
+        'test_map_go_blazing': 'Map **Go Blazing**',
         'test_map_python': 'Map **Python**',
         'test_map_python_pypy': 'Map **Python** JIT Pypy',
         'test_map_python_no-gil': 'Map **Python** NO-GIL',
@@ -96,15 +292,17 @@ def extract_test_name(filename: str) -> str:
         'test_map_with_json_sharp_blazing': 'Map JSON **C# Blazing**',
         'test_map_with_json_rust': 'Map JSON **Rust**',
         'test_map_with_json_go': 'Map JSON **Go**',
+        'test_map_with_json_go_blazing': 'Map JSON **Go Blazing**',
         'test_map_with_json_python': 'Map JSON **Python**',
         'test_map_with_json_python_pypy': 'Map JSON **Python** JIT Pypy',
         'test_map_with_json_python_no-gil': 'Map JSON **Python** NO-GIL',
         'test_map_with_json_node': 'Map JSON **NodeJs**',
         'test_map_with_json_java': 'Map JSON **Java**',
         'test_naturalsort_sharp': 'Natural Sort JSON **C#**',
-        'test_naturalsort_sharp_blazing': 'Natural Sort JSON **C#**',
+        'test_naturalsort_sharp_blazing': 'Natural Sort JSON **C# Blazing**',
         'test_naturalsort_rust': 'Natural Sort JSON **Rust**',
-        'test_naturalsort_go': 'Natural Sort JSON **Go Blazing**',
+        'test_naturalsort_go': 'Natural Sort JSON **Go**',
+        'test_naturalsort_go_blazing': 'Natural Sort JSON **Go Blazing**',
         'test_naturalsort_python': 'Natural Sort JSON **Python**',
         'test_naturalsort_python_pypy': 'Natural Sort JSON **Python** JIT Pypy',
         'test_naturalsort_python_no-gil': 'Natural Sort JSON **Python** NO-GIL',
@@ -142,7 +340,8 @@ def run_test(filename: str) -> dict[str, str]:
             break
 
     print("Первый запуск для оптимизации")
-    requests.get(test_url)
+    for _ in range(35):
+        requests.get(test_url)
 
     print("Ждём 5 секунд")
     sleep(5)
@@ -215,7 +414,7 @@ def generate_csv(results: list[dict[str, str]], output_file: str = 'results_tabl
     print(f"CSV файл сохранен: {output_file}")
 
 
-def generate_markdown(results: list[dict[str, str]], output_file: str = 'results_table.md') -> None:
+def generate_markdown(results: dict[str, list[dict[str, str]]], output_file: str = 'results_table.md') -> None:
     """
     Генерирует Markdown файл с результатами в виде таблицы.
 
@@ -231,17 +430,28 @@ def generate_markdown(results: list[dict[str, str]], output_file: str = 'results
         # Заголовок таблицы
         f.write("# Результаты тестирования k6\n\n")
 
-        f.write("| Тест | Запросов/c | % Ошибки |\n")
-        f.write("|------|-----------|--------|\n")
+        for test in results.items():
 
-        for result in results:
-            test_name = result.get('test_name', '')
+            f.write("\n")
+            f.write(f"## {test[0]}\n")
+            f.write("\n")
 
-            http_reqs = result.get('http_reqs', 'N/A')
+            f.write("| № | Тест | Запросов/c | % Ошибки | Соотношение |\n")
 
-            data_failed = result.get('data_failed', 'N/A')
+            f.write("| --- | ------ | ----------- | -------- | -------- |\n")
 
-            f.write(f"| {test_name} | {http_reqs} | {data_failed} |\n")
+            http_reqs_base = float(test[1][0].get('http_reqs', "N/A")[:-2])
+
+            for idx, result in enumerate(test[1]):
+                test_name = result.get('test_name', '')
+
+                http_reqs = result.get('http_reqs', "N/A")
+
+                data_failed = result.get('data_failed', "N/A")
+
+                ratio = str(round(http_reqs_base / float(http_reqs[:-2]), 4)) if data_failed == "0.00%" and http_reqs != "N/A" else ''
+
+                f.write(f"| {idx + 1} | {test_name} | {http_reqs} | {data_failed} | {ratio} |\n")
 
 
 def run_file(filename: str, results: list[dict[str, str]]) -> None:
@@ -253,7 +463,51 @@ def run_file(filename: str, results: list[dict[str, str]]) -> None:
         print(f"  ✗ {result.get('status', 'No data')}")
 
 
+def find_index_try_except[T](lst: list[T], target: T) -> int:
+    try:
+        return lst.index(target)
+    except ValueError:
+        return -1
+
+
 def main() -> None:
+
+    base = "**C#**"
+    tests = ["**C#**", "**C# Blazing**", "**Rust**", "**Go**", "**Go Blazing**", "**Java**", "**NodeJs**", "**Python**", "**Python JIT Pypy**", "**Python NO-GIL**"]
+
+    args = sys.argv[1:]
+
+    if len(args):
+        if '?' in args:
+            print("Commands:")
+            print('     -ord-table   (Пересортировать таблицу, вычислить "Соотношение")')
+            print('     -base   (Базовый тест)')
+            print('     -tests   (Через запятую перечень тестов)')
+            print('     Без команды   (Запускаются тесты)')
+            print()
+            print('Примеры:')
+            print('     python run_tests.py -ord-table -base "**C#**" # Пересортировать таблицу базовый тест C#')
+            print('     python run_tests.py -ord-table # Пересортировать таблицу базовый тест по умолчанию C#')
+            print('     python run_tests.py -ord-table -base "**Rust**" # Пересортировать таблицу базовый тест Rust')
+            print('     python run_tests.py # Запуск всех тестов')
+            print('     python3 run_tests.py -tests "**C#**","**C# Blazing**","**Rust**","**Go**","**Go Blazing**","**Java**"')
+
+            return
+
+        base_index = find_index_try_except(args, "-base")
+        if (base_index > -1 and base_index < len(args) - 1):
+            base = args[base_index + 1]
+
+        if (find_index_try_except(args, "-ord-table") > -1):
+            # add_num_ratio_column_to_markdown("results_table.md", base)
+            add_num_ratio_column_to_markdown("Результаты замеров Widows.md", base)
+            add_num_ratio_column_to_markdown("Результаты замеров Linux.md", base)
+            return
+
+        tests_index = find_index_try_except(args, "-tests")
+        if (tests_index > -1 and tests_index < len(args) - 1):
+            tests = args[tests_index + 1].split(',')
+
     """Основная функция программы."""
     print("=" * 60)
     print("Запуск тестов k6 и объединение результатов в таблицу")
@@ -261,50 +515,105 @@ def main() -> None:
 
     print("\n" + "=" * 60)
 
-    results: list[dict[str, str]] = []
+    results_tests: dict[str, list[dict[str, str]]] = {}
 
     # Запускаем каждый тест последовательно
-    run_file("test_map_sharp.js", results)
-    run_file("test_map_sharp_blazing.js", results)
-    run_file("test_map_rust.js", results)
-    run_file("test_map_go.js", results)
-    run_file("test_map_python.js", results)
-    run_file("test_map_python_pypy.js", results)
-    run_file("test_map_python_no-gil.js", results)
-    run_file("test_map_node.js", results)
-    run_file("test_map_java.js", results)
 
-    run_file("test_map_with_json_sharp.js", results)
-    run_file("test_map_with_json_sharp_blazing.js", results)
-    run_file("test_map_with_json_rust.js", results)
-    run_file("test_map_with_json_go.js", results)
-    run_file("test_map_with_json_python.js", results)
-    run_file("test_map_with_json_python_pypy.js", results)
-    run_file("test_map_with_json_python_no-gil.js", results)
-    run_file("test_map_with_json_node.js", results)
-    run_file("test_map_with_json_java.js", results)
+    results: list[dict[str, str]] = []
+    results_tests["Тест Отсечение точек -> Оптимизация точек -> Преобразование координат к экранным -> Возврат количественного результата"] = results
 
-    run_file("test_naturalsort_sharp.js", results)
-    run_file("test_naturalsort_sharp_blazing.js", results)
-    run_file("test_naturalsort_rust.js", results)
-    run_file("test_naturalsort_go.js", results)
-    run_file("test_naturalsort_python.js", results)
-    run_file("test_naturalsort_python_pypy.js", results)
-    run_file("test_naturalsort_python_no-gil.js", results)
-    run_file("test_naturalsort_node.js", results)
-    run_file("test_naturalsort_java.js", results)
+    if "**C#**" in tests:
+        run_file("test_map_sharp.js", results)
+    if "**C# Blazing**" in tests:
+        run_file("test_map_sharp_blazing.js", results)
+    if "**Rust**" in tests:
+        run_file("test_map_rust.js", results)
+    if "**Go**" in tests:
+        run_file("test_map_go.js", results)
+    if "**Go Blazing**" in tests:
+        run_file("test_map_go_blazing.js", results)
+    if "**Python**" in tests:
+        run_file("test_map_python.js", results)
+    if "**Python JIT Pypy**" in tests:
+        run_file("test_map_python_pypy.js", results)
+    if "**Python NO-GIL**" in tests:
+        run_file("test_map_python_no-gil.js", results)
+    if "**NodeJs**" in tests:
+        run_file("test_map_node.js", results)
+    if "**Java**" in tests:
+        run_file("test_map_java.js", results)
 
-    run_file("test_stress_map_sharp.js", results)
-    run_file("test_stress_map_rust.js", results)
-    run_file("test_stress_map_go.js", results)
-    run_file("test_stress_map_python.js", results)
-    run_file("test_stress_map_node.js", results)
-    run_file("test_stress_map_java.js", results)
+    results = []
+    results_tests["Тест Отсечение точек -> Оптимизация точек -> Преобразование координат к экранным -> Возврат реального результата"] = results
+
+    if "**C#**" in tests:
+        run_file("test_map_with_json_sharp.js", results)
+    if "**C# Blazing**" in tests:
+        run_file("test_map_with_json_sharp_blazing.js", results)
+    if "**Rust**" in tests:
+        run_file("test_map_with_json_rust.js", results)
+    if "**Go**" in tests:
+        run_file("test_map_with_json_go.js", results)
+    if "**Go Blazing**" in tests:
+        run_file("test_map_with_json_go_blazing.js", results)
+    if "**Python**" in tests:
+        run_file("test_map_with_json_python.js", results)
+    if "**Python JIT Pypy**" in tests:
+        run_file("test_map_with_json_python_pypy.js", results)
+    if "**Python NO-GIL**" in tests:
+        run_file("test_map_with_json_python_no-gil.js", results)
+    if "**NodeJs**" in tests:
+        run_file("test_map_with_json_node.js", results)
+    if "**Java**" in tests:
+        run_file("test_map_with_json_java.js", results)
+
+    results = []
+    results_tests["Натуральное сравнение строк"] = results
+
+    if "**C#**" in tests:
+        run_file("test_naturalsort_sharp.js", results)
+    if "**C# Blazing**" in tests:
+        run_file("test_naturalsort_sharp_blazing.js", results)
+    if "**Rust**" in tests:
+        run_file("test_naturalsort_rust.js", results)
+    if "**Go**" in tests:
+        run_file("test_naturalsort_go.js", results)
+    if "**Go Blazing**" in tests:
+        run_file("test_naturalsort_go_blazing.js", results)
+    if "**Python**" in tests:
+        run_file("test_naturalsort_python.js", results)
+    if "**Python JIT Pypy**" in tests:
+        run_file("test_naturalsort_python_pypy.js", results)
+    if "**Python NO-GIL**" in tests:
+        run_file("test_naturalsort_python_no-gil.js", results)
+    if "**NodeJs**" in tests:
+        run_file("test_naturalsort_node.js", results)
+    if "**Java**" in tests:
+        run_file("test_naturalsort_java.js", results)
+
+    # results = []
+    # results_tests["Стресс тестирование"] = results
+
+    # if "**C#**" in tests:
+    #     run_file("test_stress_map_sharp.js", results)
+    # if "**Rust**" in tests:
+    #     run_file("test_stress_map_rust.js", results)
+    # if "**Go**" in tests:
+    #     run_file("test_stress_map_go.js", results)
+    # if "**Python**" in tests:
+    #     run_file("test_stress_map_python.js", results)
+    # if "**NodeJs**" in tests:
+    #     run_file("test_stress_map_node.js", results)
+    # if "**Java**" in tests:
+    #     run_file("test_stress_map_java.js", results)
 
     # Генерируем выходные файлы
     print("\n" + "=" * 60)
-    # generate_csv(results, 'results_table.csv')
-    generate_markdown(results, 'results_table.md')
+    generate_markdown(results_tests, "results_table.md")
+
+    # Обрабатываем файл "results_table.md"
+    print("Расчитываем соотношения")
+    add_num_ratio_column_to_markdown("results_table.md", base)
 
     print("\nГотово!")
 

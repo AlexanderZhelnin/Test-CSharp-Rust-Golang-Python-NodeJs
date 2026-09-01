@@ -10,5 +10,5 @@ export const options = {
 
 export default () =>
 {
-    http.get('http://localhost:3005/mapJSON?x=0&y=0');
+    http.get('http://127.0.0.1:3005/mapJSON?x=0&y=0');
 };
