@@ -19,28 +19,28 @@
 
 | № | Тест | Запросов/c | % Ошибки | Соотношение |
 | -------- | ------ | ----------- | -------- | -------- |
-| 1 | Map JSON **Rust** | 10843.843185/s | 0.00% | 2.2093 |
-| 2 | Map JSON **Go Blazing** | 10045.101654/s | 0.00% | 2.0466 |
-| 3 | Map JSON **C# Blazing** | 9292.224311/s | 0.00% | 1.8932 |
-| 4 | Map JSON **Go** | 5009.605057/s | 0.00% | 1.0206 |
-| 5 | Map JSON **C#** | 4908.30454/s | 0.00% | 1.0 |
-| 6 | Map JSON **Java** | 4586.088505/s | 0.00% | 0.9344 |
-| 7 | Map JSON **NodeJs** | 2544.534597/s | 0.00% | 0.5184 |
-| 8 | Map JSON **Python JIT Pypy** | 419.877381/s | 0.00% | 0.0855 |
-| 9 | Map JSON **Python** | 339.397303/s | 0.00% | 0.0691 |
-| 10 | Map JSON **Python NO-GIL** | 338.367087/s | 0.00% | 0.0689 |
+| 1 | Map JSON **Rust** | 10843.843185/s | 0.00% | 1.5379 |
+| 2 | Map JSON **C# Blazing** | 10096.328191/s | 0.00% | 1.4318 |
+| 3 | Map JSON **Go Blazing** | 10045.101654/s | 0.00% | 1.4246 |
+| 4 | Map JSON **C#** | 7051.254123/s | 0.00% | 1.0 |
+| 5 | Map JSON **Go** | 5009.605057/s | 0.00% | 0.7105 |
+| 6 | Map JSON **Java** | 4586.088505/s | 0.00% | 0.6504 |
+| 7 | Map JSON **NodeJs** | 2544.534597/s | 0.00% | 0.3609 |
+| 8 | Map JSON **Python JIT Pypy** | 419.877381/s | 0.00% | 0.0595 |
+| 9 | Map JSON **Python** | 339.397303/s | 0.00% | 0.0481 |
+| 10 | Map JSON **Python NO-GIL** | 338.367087/s | 0.00% | 0.048 |
 
 ## Натуральное сравнение строк
 
 | № | Тест | Запросов/c | % Ошибки | Соотношение |
 | -------- | ------ | ----------- | -------- | -------- |
-| 1 | Natural Sort JSON **C# Blazing** | 82383.344245/s | 0.00% | 2.8565 |
-| 2 | Natural Sort JSON **Rust** | 71782.026596/s | 0.00% | 2.4889 |
-| 3 | Natural Sort JSON **Go Blazing** | 58689.670996/s | 0.00% | 2.035 |
-| 4 | Natural Sort JSON **C#** | 28840.653974/s | 0.00% | 1.0 |
-| 5 | Natural Sort JSON **Java** | 26552.979991/s | 0.00% | 0.9207 |
-| 6 | Natural Sort JSON **Go** | 21893.549971/s | 0.00% | 0.7591 |
-| 7 | Natural Sort JSON **NodeJs** | 3831.973401/s | 0.00% | 0.1329 |
-| 8 | Natural Sort JSON **Python JIT Pypy** | 3163.096725/s | 0.00% | 0.1097 |
-| 9 | Natural Sort JSON **Python** | 718.942625/s | 0.00% | 0.0249 |
-| 10 | Natural Sort JSON **Python NO-GIL** | 660.627696/s | 0.00% | 0.0229 |
+| 1 | Natural Sort JSON **C# Blazing** | 90520.74642/s | 0.00% | 3.0791 |
+| 2 | Natural Sort JSON **Rust** | 71782.026596/s | 0.00% | 2.4417 |
+| 3 | Natural Sort JSON **Go Blazing** | 58689.670996/s | 0.00% | 1.9963 |
+| 4 | Natural Sort JSON **C#** | 29398.789777/s | 0.00% | 1.0 |
+| 5 | Natural Sort JSON **Java** | 26552.979991/s | 0.00% | 0.9032 |
+| 6 | Natural Sort JSON **Go** | 21893.549971/s | 0.00% | 0.7447 |
+| 7 | Natural Sort JSON **NodeJs** | 3831.973401/s | 0.00% | 0.1303 |
+| 8 | Natural Sort JSON **Python JIT Pypy** | 3163.096725/s | 0.00% | 0.1076 |
+| 9 | Natural Sort JSON **Python** | 718.942625/s | 0.00% | 0.0245 |
+| 10 | Natural Sort JSON **Python NO-GIL** | 660.627696/s | 0.00% | 0.0225 |

@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import re
 import csv
@@ -283,6 +284,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_rust': 'Map **Rust**',
         'test_map_go': 'Map **Go**',
         'test_map_go_blazing': 'Map **Go Blazing**',
+        'test_map_php': 'Map **PHP**',
         'test_map_python': 'Map **Python**',
         'test_map_python_pypy': 'Map **Python** JIT Pypy',
         'test_map_python_no-gil': 'Map **Python** NO-GIL',
@@ -293,6 +295,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_with_json_rust': 'Map JSON **Rust**',
         'test_map_with_json_go': 'Map JSON **Go**',
         'test_map_with_json_go_blazing': 'Map JSON **Go Blazing**',
+        'test_map_with_json_php': 'Map JSON **PHP**',
         'test_map_with_json_python': 'Map JSON **Python**',
         'test_map_with_json_python_pypy': 'Map JSON **Python** JIT Pypy',
         'test_map_with_json_python_no-gil': 'Map JSON **Python** NO-GIL',
@@ -311,12 +314,17 @@ def extract_test_name(filename: str) -> str:
         'test_stress_map_sharp': 'Stress Map JSON **C#**',
         'test_stress_map_rust': 'Stress Map JSON **Rust**',
         'test_stress_map_go': 'Stress Map JSON **Go**',
+        'test_stress_map_php': 'Stress Map JSON **PHP**',
         'test_stress_map_python': 'Stress Map JSON **Python**',
         'test_stress_map_node': 'Stress Map JSON **NodeJs**',
         'test_stress_map_java': 'Stress Map JSON **java**',
     }
 
     return test_descriptions.get(name, name)
+
+
+def make_request(url: str) -> requests.Response:
+    return requests.get(url)
 
 
 def run_test(filename: str) -> dict[str, str]:
@@ -340,8 +348,12 @@ def run_test(filename: str) -> dict[str, str]:
             break
 
     print("Первый запуск для оптимизации")
-    for _ in range(35):
-        requests.get(test_url)
+    with ThreadPoolExecutor(max_workers=50) as executor:
+        for _ in range(200):
+            executor.submit(make_request, test_url)
+        # futures = [executor.submit(make_request, f"http://example.com/api{i}") for i in range(10)]
+    # for _ in range(200):
+    #     requests.get(test_url)
 
     print("Ждём 5 секунд")
     sleep(5)
@@ -473,7 +485,7 @@ def find_index_try_except[T](lst: list[T], target: T) -> int:
 def main() -> None:
 
     base = "**C#**"
-    tests = ["**C#**", "**C# Blazing**", "**Rust**", "**Go**", "**Go Blazing**", "**Java**", "**NodeJs**", "**Python**", "**Python JIT Pypy**", "**Python NO-GIL**"]
+    tests = ["**C#**", "**C# Blazing**", "**Rust**", "**Go**", "**Go Blazing**", "**Java**", "**NodeJs**", "**PHP**", "**Python**", "**Python JIT Pypy**", "**Python NO-GIL**"]
 
     args = sys.argv[1:]
 
@@ -532,6 +544,8 @@ def main() -> None:
         run_file("test_map_go.js", results)
     if "**Go Blazing**" in tests:
         run_file("test_map_go_blazing.js", results)
+    if "**PHP**" in tests:
+        run_file("test_map_php.js", results)
     if "**Python**" in tests:
         run_file("test_map_python.js", results)
     if "**Python JIT Pypy**" in tests:
@@ -556,6 +570,8 @@ def main() -> None:
         run_file("test_map_with_json_go.js", results)
     if "**Go Blazing**" in tests:
         run_file("test_map_with_json_go_blazing.js", results)
+    if "**PHP**" in tests:
+        run_file("test_map_with_json_php.js", results)
     if "**Python**" in tests:
         run_file("test_map_with_json_python.js", results)
     if "**Python JIT Pypy**" in tests:
@@ -580,6 +596,8 @@ def main() -> None:
         run_file("test_naturalsort_go.js", results)
     if "**Go Blazing**" in tests:
         run_file("test_naturalsort_go_blazing.js", results)
+    if "**PHP**" in tests:
+        run_file("test_naturalsort_php.js", results)
     if "**Python**" in tests:
         run_file("test_naturalsort_python.js", results)
     if "**Python JIT Pypy**" in tests:
