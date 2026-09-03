@@ -1,13 +1,13 @@
 
 ***[Результаты замеров Widows](Результаты-замеров-Widows.md)***
 
-***[Результаты замеров Linux](Результаты-замеров-Linux.md")***
+***[Результаты замеров Linux](Результаты-замеров-Linux.md)***
 
 # Как всё работает
 
 | Тест | Web framework | Версия | Оптимизации | Особенности |
 | :------: | ----------- | ----------- | ----------- | ----------- |
-| ***[C#](https://github.com/AlexanderZhelnin/CSharp-test)*** | Minimal API | .Net10 | Arena allocator<br>unsafe<br>Векторные типы данных<br> | Встроенный PGO - оптимальная производительность будет на последующих вызовах. <br>***Очень быстрый с оптимизациями*** |
+| ***[C#](https://github.com/AlexanderZhelnin/CSharp-test)*** | Minimal API | .Net10 | Arena allocator<br>unsafe<br>Векторные типы данных<br>Можно SIMD (временно отключены, т.к. в GO они тоже отключены) | Встроенный PGO - оптимальная производительность будет на последующих вызовах. <br>***Очень быстрый с оптимизациями*** |
 | ***[RUST](https://github.com/AlexanderZhelnin/Rust-test)*** | AXUM | 1.97.0 | MimAlloc<br>SIMD | Прогнозируемая производительность<br>Подсознательно должно быть **БЛЕЙЗИНГ** |
 | ***[Go](https://github.com/AlexanderZhelnin/Golang-test)*** | net/http | 1.27.0 | Arena allocator<br>unsafe | Очень даже интересный минималистичный язык программирования. <br>***Очень быстрый с оптимизациями*** |
 | ***[Python](https://github.com/AlexanderZhelnin/Python-test)*** | FastAPI | 3.14 <br>Pypy 7.3.23<br>3.14 No GIL | NumPy | Заранее известно что интерпретатор **ОЧЕНЬ** медленный |
