@@ -14,6 +14,7 @@
 | 8 | Map **Python JIT Pypy** | 790.854619/s | 0.00% | 0.0312 |
 | 9 | Map **Python NO-GIL** | 359.873129/s | 0.00% | 0.0142 |
 | 10 | Map **Python** | 352.221719/s | 0.00% | 0.0139 |
+| 11 | Map **PHP** | 27.97889/s | 0.00% | 0.0011 |
 
 ## Тест Отсечение точек -> Оптимизация точек -> Преобразование координат к экранным -> Возврат реального результата
 
@@ -29,18 +30,20 @@
 | 8 | Map JSON **Python JIT Pypy** | 419.877381/s | 0.00% | 0.0595 |
 | 9 | Map JSON **Python** | 339.397303/s | 0.00% | 0.0481 |
 | 10 | Map JSON **Python NO-GIL** | 338.367087/s | 0.00% | 0.048 |
+| 11 | Map JSON **PHP** | 20.481103/s | 0.00% | 0.0029 |
 
 ## Натуральное сравнение строк
 
 | № | Тест | Запросов/c | % Ошибки | Соотношение |
 | -------- | ------ | ----------- | -------- | -------- |
-| 1 | Natural Sort JSON **C# Blazing** | 90520.74642/s | 0.00% | 3.0791 |
-| 2 | Natural Sort JSON **Rust** | 71782.026596/s | 0.00% | 2.4417 |
-| 3 | Natural Sort JSON **Go Blazing** | 58689.670996/s | 0.00% | 1.9963 |
-| 4 | Natural Sort JSON **C#** | 29398.789777/s | 0.00% | 1.0 |
-| 5 | Natural Sort JSON **Java** | 26552.979991/s | 0.00% | 0.9032 |
-| 6 | Natural Sort JSON **Go** | 21893.549971/s | 0.00% | 0.7447 |
-| 7 | Natural Sort JSON **NodeJs** | 3831.973401/s | 0.00% | 0.1303 |
-| 8 | Natural Sort JSON **Python JIT Pypy** | 3163.096725/s | 0.00% | 0.1076 |
-| 9 | Natural Sort JSON **Python** | 718.942625/s | 0.00% | 0.0245 |
-| 10 | Natural Sort JSON **Python NO-GIL** | 660.627696/s | 0.00% | 0.0225 |
+| 1 | Natural Sort **C# Blazing** | 90520.74642/s | 0.00% | 3.0791 |
+| 2 | Natural Sort **Rust** | 71782.026596/s | 0.00% | 2.4417 |
+| 3 | Natural Sort **Go Blazing** | 58689.670996/s | 0.00% | 1.9963 |
+| 4 | Natural Sort **C#** | 29398.789777/s | 0.00% | 1.0 |
+| 5 | Natural Sort **Java** | 26552.979991/s | 0.00% | 0.9032 |
+| 6 | Natural Sort **Go** | 21893.549971/s | 0.00% | 0.7447 |
+| 7 | Natural Sort **PHP** | 7262.307201/s | 0.00% | 0.247 |
+| 8 | Natural Sort **NodeJs** | 3831.973401/s | 0.00% | 0.1303 |
+| 9 | Natural Sort **Python JIT Pypy** | 3163.096725/s | 0.00% | 0.1076 |
+| 10 | Natural Sort **Python** | 718.942625/s | 0.00% | 0.0245 |
+| 11 | Natural Sort **Python NO-GIL** | 660.627696/s | 0.00% | 0.0225 |
