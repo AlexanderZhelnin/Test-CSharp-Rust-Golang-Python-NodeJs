@@ -17,7 +17,10 @@
 
 ## Тестирование
 
-    K6 от Grafana
+***[K6 от Grafana](https://github.com/grafana/k6?ysclid=mtlbdfn8v2617545852)***
+
+
+
 
 ### Тесты разбиты на 2 версии
 
