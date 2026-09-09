@@ -170,9 +170,23 @@ java version "26.0.2" 2026-07-21
 
 ## PHP
 
-### Запуск
+### Запуск для отладки
 
 ```bat
 composer install
 php -q -d expose_php=Off -S 127.0.0.1:3010 -t public public\index.php
+```
+
+### Запуск для производительности
+
+Обязательно нужно устанавливать nginx/apache/iis иначе всё будет в один поток обрабатываться
+
+В настройках php.ini нужно включить
+
+```text
+opcache.enable=1
+opcache.enable_cli=1
+opcache.jit_buffer_size=256M
+opcache.jit=1255 ; режим tracing с агрессивной оптимизацией
+extension=shmop
 ```
