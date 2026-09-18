@@ -290,6 +290,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_python_no-gil': 'Map **Python** NO-GIL',
         'test_map_node': 'Map **NodeJs**',
         'test_map_java': 'Map **Java**',
+        'test_map_java_blazing': 'Map **Java Blazing**',
         'test_map_with_json_sharp': 'Map JSON **C#**',
         'test_map_with_json_sharp_blazing': 'Map JSON **C# Blazing**',
         'test_map_with_json_rust': 'Map JSON **Rust**',
@@ -301,6 +302,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_with_json_python_no-gil': 'Map JSON **Python** NO-GIL',
         'test_map_with_json_node': 'Map JSON **NodeJs**',
         'test_map_with_json_java': 'Map JSON **Java**',
+        'test_map_with_json_java_blazing': 'Map JSON **Java Blazing**',
         'test_naturalsort_sharp': 'Natural Sort **C#**',
         'test_naturalsort_sharp_blazing': 'Natural Sort **C# Blazing**',
         'test_naturalsort_rust': 'Natural Sort **Rust**',
@@ -485,7 +487,7 @@ def find_index_try_except[T](lst: list[T], target: T) -> int:
 def main() -> None:
 
     base = "**C#**"
-    tests = ["**C#**", "**C# Blazing**", "**Rust**", "**Go**", "**Go Blazing**", "**Java**", "**NodeJs**", "**PHP**", "**Python**", "**Python JIT Pypy**", "**Python NO-GIL**"]
+    tests = ["**C#**", "**C# Blazing**", "**Rust**", "**Go**", "**Go Blazing**", "**Java**", "**Java Blazing**", "**NodeJs**", "**PHP**", "**Python**", "**Python JIT Pypy**", "**Python NO-GIL**"]
 
     args = sys.argv[1:]
 
@@ -502,7 +504,7 @@ def main() -> None:
             print('     python run_tests.py -ord-table # Пересортировать таблицу базовый тест по умолчанию C#')
             print('     python run_tests.py -ord-table -base "**Rust**" # Пересортировать таблицу базовый тест Rust')
             print('     python run_tests.py # Запуск всех тестов')
-            print('     python3 run_tests.py -tests "**C#**","**C# Blazing**","**Rust**","**Go**","**Go Blazing**","**Java**"')
+            print('     python3 run_tests.py -tests "**C#**","**C# Blazing**","**Rust**","**Go**","**Go Blazing**","**Java**","**Java Blazing**"')
 
             return
 
@@ -556,6 +558,8 @@ def main() -> None:
         run_file("test_map_node.js", results)
     if "**Java**" in tests:
         run_file("test_map_java.js", results)
+    if "**Java Blazing**" in tests:
+        run_file("test_map_java_blazing.js", results)
 
     results = []
     results_tests["Тест Отсечение точек -> Оптимизация точек -> Преобразование координат к экранным -> Возврат реального результата"] = results
@@ -582,6 +586,8 @@ def main() -> None:
         run_file("test_map_with_json_node.js", results)
     if "**Java**" in tests:
         run_file("test_map_with_json_java.js", results)
+    if "**Java Blazing**" in tests:
+        run_file("test_map_with_json_java_blazing.js", results)
 
     results = []
     results_tests["Натуральное сравнение строк"] = results
