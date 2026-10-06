@@ -281,7 +281,8 @@ def extract_test_name(filename: str) -> str:
     test_descriptions = {
         'test_map_sharp': 'Map **C#**',
         'test_map_sharp_blazing': 'Map **C# Blazing**',
-        'test_map_rust': 'Map **Rust**',
+        'test_map_rust': 'Map **Rust Blazing**',
+        'test_map_rust_blazing': 'Map **Rust**',
         'test_map_go': 'Map **Go**',
         'test_map_go_blazing': 'Map **Go Blazing**',
         'test_map_php': 'Map **PHP**',
@@ -294,6 +295,7 @@ def extract_test_name(filename: str) -> str:
         'test_map_with_json_sharp': 'Map JSON **C#**',
         'test_map_with_json_sharp_blazing': 'Map JSON **C# Blazing**',
         'test_map_with_json_rust': 'Map JSON **Rust**',
+        'test_map_with_json_rust_blazing': 'Map JSON **Rust Blazing**',
         'test_map_with_json_go': 'Map JSON **Go**',
         'test_map_with_json_go_blazing': 'Map JSON **Go Blazing**',
         'test_map_with_json_php': 'Map JSON **PHP**',
@@ -306,6 +308,7 @@ def extract_test_name(filename: str) -> str:
         'test_naturalsort_sharp': 'Natural Sort **C#**',
         'test_naturalsort_sharp_blazing': 'Natural Sort **C# Blazing**',
         'test_naturalsort_rust': 'Natural Sort **Rust**',
+        'test_naturalsort_rust_blazing': 'Natural Sort **Rust Blazing**',
         'test_naturalsort_go': 'Natural Sort **Go**',
         'test_naturalsort_go_blazing': 'Natural Sort **Go Blazing**',
         'test_naturalsort_python': 'Natural Sort **Python**',
@@ -504,7 +507,7 @@ def main() -> None:
             print('     python run_tests.py -ord-table # Пересортировать таблицу базовый тест по умолчанию C#')
             print('     python run_tests.py -ord-table -base "**Rust**" # Пересортировать таблицу базовый тест Rust')
             print('     python run_tests.py # Запуск всех тестов')
-            print('     python3 run_tests.py -tests "**C#**","**C# Blazing**","**Rust**","**Go**","**Go Blazing**","**Java**","**Java Blazing**"')
+            print('     python3 run_tests.py -tests "**C#**","**C# Blazing**","**Rust**","**Rust Blazing**","**Go**","**Go Blazing**","**Java**","**Java Blazing**"')
 
             return
 
@@ -542,6 +545,8 @@ def main() -> None:
         run_file("test_map_sharp_blazing.js", results)
     if "**Rust**" in tests:
         run_file("test_map_rust.js", results)
+    if "**Rust Blazing**" in tests:
+        run_file("test_map_rust_blazing.js", results)
     if "**Go**" in tests:
         run_file("test_map_go.js", results)
     if "**Go Blazing**" in tests:
@@ -570,6 +575,8 @@ def main() -> None:
         run_file("test_map_with_json_sharp_blazing.js", results)
     if "**Rust**" in tests:
         run_file("test_map_with_json_rust.js", results)
+    if "**Rust Blazing**" in tests:
+        run_file("test_map_with_json_rust_blazing.js", results)
     if "**Go**" in tests:
         run_file("test_map_with_json_go.js", results)
     if "**Go Blazing**" in tests:
@@ -598,6 +605,8 @@ def main() -> None:
         run_file("test_naturalsort_sharp_blazing.js", results)
     if "**Rust**" in tests:
         run_file("test_naturalsort_rust.js", results)
+    if "**Rust Blazing**" in tests:
+        run_file("test_naturalsort_rust_blazing.js", results)
     if "**Go**" in tests:
         run_file("test_naturalsort_go.js", results)
     if "**Go Blazing**" in tests:

@@ -113,5 +113,5 @@ export const options = {
 
 export default () =>
 {
-    http.get('http://127.0.0.1:3003/map?x=0&y=0');
+    http.get('http://127.0.0.1:3003/mapBlazing?x=0&y=0');
 };
