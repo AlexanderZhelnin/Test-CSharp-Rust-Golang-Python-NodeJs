@@ -519,6 +519,7 @@ def main() -> None:
             # add_num_ratio_column_to_markdown("results_table.md", base)
             add_num_ratio_column_to_markdown("Результаты-замеров-Widows.md", base)
             add_num_ratio_column_to_markdown("Результаты-замеров-Linux.md", base)
+            # add_num_ratio_column_to_markdown("Результаты-замеров-иишки.md", base)
             return
 
         tests_index = find_index_try_except(args, "-tests")
