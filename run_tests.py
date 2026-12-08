@@ -516,7 +516,7 @@ def main() -> None:
             base = args[base_index + 1]
 
         if (find_index_try_except(args, "-ord-table") > -1):
-            # add_num_ratio_column_to_markdown("results_table.md", base)
+            add_num_ratio_column_to_markdown("results_table.md", base)
             add_num_ratio_column_to_markdown("Результаты-замеров-Widows.md", base)
             add_num_ratio_column_to_markdown("Результаты-замеров-Linux.md", base)
             # add_num_ratio_column_to_markdown("Результаты-замеров-иишки.md", base)
